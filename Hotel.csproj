@@ -1,0 +1,911 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F2D90407-5935-46F9-A860-6D0D36EA7590}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Hotel</RootNamespace>
+    <AssemblyName>Hotel</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f, processorArchitecture=MSIL">
+      <HintPath>packages\FontAwesome.Sharp.6.3.0\lib\net48\FontAwesome.Sharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Guna.UI2, Version=2.0.4.6, Culture=neutral, PublicKeyToken=8b9d14aa5142e261, processorArchitecture=MSIL">
+      <HintPath>packages\Guna.UI2.WinForms.2.0.4.6\lib\net48\Guna.UI2.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Bookings\frmListBookings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Bookings\frmListBookings.Designer.cs">
+      <DependentUpon>frmListBookings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Bookings\frmShowBookingInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Bookings\frmShowBookingInfo.Designer.cs">
+      <DependentUpon>frmShowBookingInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Bookings\UserControls\ucBookingAndReservationCardWithFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Bookings\UserControls\ucBookingAndReservationCardWithFilter.Designer.cs">
+      <DependentUpon>ucBookingAndReservationCardWithFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Bookings\UserControls\ucBookingCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Bookings\UserControls\ucBookingCard.Designer.cs">
+      <DependentUpon>ucBookingCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\frmDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dashboard\frmDashboard.Designer.cs">
+      <DependentUpon>frmDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GlobalClasses\clsErrorLogger.cs" />
+    <Compile Include="GlobalClasses\clsFormat.cs" />
+    <Compile Include="GlobalClasses\clsGlobal.cs" />
+    <Compile Include="GlobalClasses\clsLogHandler.cs" />
+    <Compile Include="GlobalClasses\clsUtil.cs" />
+    <Compile Include="GlobalClasses\clsValidation.cs" />
+    <Compile Include="GuestCompanions\frmAddEditGuestCompanions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GuestCompanions\frmAddEditGuestCompanions.Designer.cs">
+      <DependentUpon>frmAddEditGuestCompanions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GuestCompanions\frmShowAllGuestCompanionsForGuest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GuestCompanions\frmShowAllGuestCompanionsForGuest.Designer.cs">
+      <DependentUpon>frmShowAllGuestCompanionsForGuest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GuestCompanions\UserControls\ucShowAllGuestCompanionsForGuest.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GuestCompanions\UserControls\ucShowAllGuestCompanionsForGuest.Designer.cs">
+      <DependentUpon>ucShowAllGuestCompanionsForGuest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Guests\frmListGuests.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Guests\frmListGuests.Designer.cs">
+      <DependentUpon>frmListGuests.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\frmAddEditItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Items\frmAddEditItem.Designer.cs">
+      <DependentUpon>frmAddEditItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\frmAddEditItemType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Items\frmAddEditItemType.Designer.cs">
+      <DependentUpon>frmAddEditItemType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\frmListItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Items\frmListItems.Designer.cs">
+      <DependentUpon>frmListItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\frmShowItemImageWithZoom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Items\frmShowItemImageWithZoom.Designer.cs">
+      <DependentUpon>frmShowItemImageWithZoom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\frmShowItemInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Items\frmShowItemInfo.Designer.cs">
+      <DependentUpon>frmShowItemInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\UserControls\ucItemLongCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Items\UserControls\ucItemLongCard.Designer.cs">
+      <DependentUpon>ucItemLongCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\UserControls\ucItemShortCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Items\UserControls\ucItemShortCard.Designer.cs">
+      <DependentUpon>ucItemShortCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Items\UserControls\ucItemShortCardWithQuantity.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Items\UserControls\ucItemShortCardWithQuantity.Designer.cs">
+      <DependentUpon>ucItemShortCardWithQuantity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login\frmLoginScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login\frmLoginScreen.Designer.cs">
+      <DependentUpon>frmLoginScreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainMenu\frmMainMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainMenu\frmMainMenu.Designer.cs">
+      <DependentUpon>frmMainMenu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OrderItems\frmShowOrderItemsInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OrderItems\frmShowOrderItemsInfo.Designer.cs">
+      <DependentUpon>frmShowOrderItemsInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OrderItems\UserControls\ucOrderItemsList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="OrderItems\UserControls\ucOrderItemsList.Designer.cs">
+      <DependentUpon>ucOrderItemsList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Orders\frmAddNewOrder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Orders\frmAddNewOrder.Designer.cs">
+      <DependentUpon>frmAddNewOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Orders\frmListOrders.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Orders\frmListOrders.Designer.cs">
+      <DependentUpon>frmListOrders.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Orders\frmShowOrderInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Orders\frmShowOrderInfo.Designer.cs">
+      <DependentUpon>frmShowOrderInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Orders\UserControls\ucOrderCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Orders\UserControls\ucOrderCard.Designer.cs">
+      <DependentUpon>ucOrderCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payments\frmListPayments.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payments\frmListPayments.Designer.cs">
+      <DependentUpon>frmListPayments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payments\frmPaymentInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payments\frmPaymentInvoice.Designer.cs">
+      <DependentUpon>frmPaymentInvoice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payments\UserControls\ucInvoiceCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payments\UserControls\ucInvoiceCard.Designer.cs">
+      <DependentUpon>ucInvoiceCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payments\UserControls\ucPaymentCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payments\UserControls\ucPaymentCard.Designer.cs">
+      <DependentUpon>ucPaymentCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\frmAddEditPerson.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\frmAddEditPerson.Designer.cs">
+      <DependentUpon>frmAddEditPerson.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\frmFindPerson.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\frmFindPerson.Designer.cs">
+      <DependentUpon>frmFindPerson.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\frmShowPersonInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\frmShowPersonInfo.Designer.cs">
+      <DependentUpon>frmShowPersonInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\UserControls\ucPersonCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="People\UserControls\ucPersonCard.Designer.cs">
+      <DependentUpon>ucPersonCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\UserControls\ucPersonCardWithFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="People\UserControls\ucPersonCardWithFilter.Designer.cs">
+      <DependentUpon>ucPersonCardWithFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reservations\frmAddEditReservation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reservations\frmAddEditReservation.Designer.cs">
+      <DependentUpon>frmAddEditReservation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reservations\frmListReservations.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reservations\frmListReservations.Designer.cs">
+      <DependentUpon>frmListReservations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reservations\frmShowReservationInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reservations\frmShowReservationInfo.Designer.cs">
+      <DependentUpon>frmShowReservationInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reservations\UserControls\ucReservationsCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reservations\UserControls\ucReservationsCard.Designer.cs">
+      <DependentUpon>ucReservationsCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoomServices\frmAddEditRoomServices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoomServices\frmAddEditRoomServices.Designer.cs">
+      <DependentUpon>frmAddEditRoomServices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoomServices\frmListRoomServices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoomServices\frmListRoomServices.Designer.cs">
+      <DependentUpon>frmListRoomServices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoomServices\frmShowRoomServiceInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoomServices\frmShowRoomServiceInfo.Designer.cs">
+      <DependentUpon>frmShowRoomServiceInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoomServices\UserControls\ucRoomServiceCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="RoomServices\UserControls\ucRoomServiceCard.Designer.cs">
+      <DependentUpon>ucRoomServiceCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Rooms\frmAddEditRoom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Rooms\frmAddEditRoom.Designer.cs">
+      <DependentUpon>frmAddEditRoom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Rooms\frmListRooms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Rooms\frmListRooms.Designer.cs">
+      <DependentUpon>frmListRooms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Rooms\frmShowRoomInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Rooms\frmShowRoomInfo.Designer.cs">
+      <DependentUpon>frmShowRoomInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Rooms\UserControls\ucRoomCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Rooms\UserControls\ucRoomCard.Designer.cs">
+      <DependentUpon>ucRoomCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoomTypes\frmEditRoomType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoomTypes\frmEditRoomType.Designer.cs">
+      <DependentUpon>frmEditRoomType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoomTypes\frmListRoomTypes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoomTypes\frmListRoomTypes.Designer.cs">
+      <DependentUpon>frmListRoomTypes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoomTypes\frmShowRoomTypeInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoomTypes\frmShowRoomTypeInfo.Designer.cs">
+      <DependentUpon>frmShowRoomTypeInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoomTypes\UserControls\ucRoomTypeCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="RoomTypes\UserControls\ucRoomTypeCard.Designer.cs">
+      <DependentUpon>ucRoomTypeCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\frmAddEditUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmAddEditUser.Designer.cs">
+      <DependentUpon>frmAddEditUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\frmChangePassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmChangePassword.Designer.cs">
+      <DependentUpon>frmChangePassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\frmListUsers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmListUsers.Designer.cs">
+      <DependentUpon>frmListUsers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\frmShowUserInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmShowUserInfo.Designer.cs">
+      <DependentUpon>frmShowUserInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\UserControls\ucUserCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Users\UserControls\ucUserCard.Designer.cs">
+      <DependentUpon>ucUserCard.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Bookings\frmListBookings.resx">
+      <DependentUpon>frmListBookings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Bookings\frmShowBookingInfo.resx">
+      <DependentUpon>frmShowBookingInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Bookings\UserControls\ucBookingAndReservationCardWithFilter.resx">
+      <DependentUpon>ucBookingAndReservationCardWithFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Bookings\UserControls\ucBookingCard.resx">
+      <DependentUpon>ucBookingCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboard\frmDashboard.resx">
+      <DependentUpon>frmDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GuestCompanions\frmAddEditGuestCompanions.resx">
+      <DependentUpon>frmAddEditGuestCompanions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GuestCompanions\frmShowAllGuestCompanionsForGuest.resx">
+      <DependentUpon>frmShowAllGuestCompanionsForGuest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GuestCompanions\UserControls\ucShowAllGuestCompanionsForGuest.resx">
+      <DependentUpon>ucShowAllGuestCompanionsForGuest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Guests\frmListGuests.resx">
+      <DependentUpon>frmListGuests.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\frmAddEditItem.resx">
+      <DependentUpon>frmAddEditItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\frmAddEditItemType.resx">
+      <DependentUpon>frmAddEditItemType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\frmListItems.resx">
+      <DependentUpon>frmListItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\frmShowItemImageWithZoom.resx">
+      <DependentUpon>frmShowItemImageWithZoom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\frmShowItemInfo.resx">
+      <DependentUpon>frmShowItemInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\UserControls\ucItemLongCard.resx">
+      <DependentUpon>ucItemLongCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\UserControls\ucItemShortCard.resx">
+      <DependentUpon>ucItemShortCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Items\UserControls\ucItemShortCardWithQuantity.resx">
+      <DependentUpon>ucItemShortCardWithQuantity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login\frmLoginScreen.resx">
+      <DependentUpon>frmLoginScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainMenu\frmMainMenu.resx">
+      <DependentUpon>frmMainMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OrderItems\frmShowOrderItemsInfo.resx">
+      <DependentUpon>frmShowOrderItemsInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OrderItems\UserControls\ucOrderItemsList.resx">
+      <DependentUpon>ucOrderItemsList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Orders\frmAddNewOrder.resx">
+      <DependentUpon>frmAddNewOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Orders\frmListOrders.resx">
+      <DependentUpon>frmListOrders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Orders\frmShowOrderInfo.resx">
+      <DependentUpon>frmShowOrderInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Orders\UserControls\ucOrderCard.resx">
+      <DependentUpon>ucOrderCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payments\frmListPayments.resx">
+      <DependentUpon>frmListPayments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payments\frmPaymentInvoice.resx">
+      <DependentUpon>frmPaymentInvoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payments\UserControls\ucInvoiceCard.resx">
+      <DependentUpon>ucInvoiceCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payments\UserControls\ucPaymentCard.resx">
+      <DependentUpon>ucPaymentCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\frmAddEditPerson.resx">
+      <DependentUpon>frmAddEditPerson.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\frmFindPerson.resx">
+      <DependentUpon>frmFindPerson.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\frmShowPersonInfo.resx">
+      <DependentUpon>frmShowPersonInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\UserControls\ucPersonCard.resx">
+      <DependentUpon>ucPersonCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\UserControls\ucPersonCardWithFilter.resx">
+      <DependentUpon>ucPersonCardWithFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reservations\frmAddEditReservation.resx">
+      <DependentUpon>frmAddEditReservation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reservations\frmListReservations.resx">
+      <DependentUpon>frmListReservations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reservations\frmShowReservationInfo.resx">
+      <DependentUpon>frmShowReservationInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reservations\UserControls\ucReservationsCard.resx">
+      <DependentUpon>ucReservationsCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoomServices\frmAddEditRoomServices.resx">
+      <DependentUpon>frmAddEditRoomServices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoomServices\frmListRoomServices.resx">
+      <DependentUpon>frmListRoomServices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoomServices\frmShowRoomServiceInfo.resx">
+      <DependentUpon>frmShowRoomServiceInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoomServices\UserControls\ucRoomServiceCard.resx">
+      <DependentUpon>ucRoomServiceCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Rooms\frmAddEditRoom.resx">
+      <DependentUpon>frmAddEditRoom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Rooms\frmListRooms.resx">
+      <DependentUpon>frmListRooms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Rooms\frmShowRoomInfo.resx">
+      <DependentUpon>frmShowRoomInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Rooms\UserControls\ucRoomCard.resx">
+      <DependentUpon>ucRoomCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoomTypes\frmEditRoomType.resx">
+      <DependentUpon>frmEditRoomType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoomTypes\frmListRoomTypes.resx">
+      <DependentUpon>frmListRoomTypes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoomTypes\frmShowRoomTypeInfo.resx">
+      <DependentUpon>frmShowRoomTypeInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoomTypes\UserControls\ucRoomTypeCard.resx">
+      <DependentUpon>ucRoomTypeCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\frmAddEditUser.resx">
+      <DependentUpon>frmAddEditUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\frmChangePassword.resx">
+      <DependentUpon>frmChangePassword.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\frmListUsers.resx">
+      <DependentUpon>frmListUsers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\frmShowUserInfo.resx">
+      <DependentUpon>frmShowUserInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\UserControls\ucUserCard.resx">
+      <DependentUpon>ucUserCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.manifest" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Hotel_Business\Hotel_Business.csproj">
+      <Project>{53f94933-d9c0-4f31-b95f-f7f31cd6af3f}</Project>
+      <Name>Hotel_Business</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ImageSlide.JPG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dashboard-mian-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dashboard-mian-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\reservation-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\reservation-main-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\booking-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\booking-main-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\room-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\room-main-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\room-type-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\room-type-main-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\room-service-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\room-service-main-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dining-room-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dining-room-main-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\guest-orders-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\guest-orders-main-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\guests-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\guests-main-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\users-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\users-main-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\payments-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\payments-main-purple.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logout-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\hotel-main-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\guests-dashboard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\users-dashboard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\rooms-dashboard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\reservations-dashboard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bookings-dashboard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\payments-dashboard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\default-male.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\default-female.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\profile-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\change-password-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sign_out-30.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Guests\UserControls\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\id.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\name.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\national-number.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\gender-female.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\gender-male.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\email.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\address.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\calendar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\phone.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\country.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\close-48.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\find-person-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\add-person-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\save.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\guests-list-100.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\person-details-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\person-edit-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\question-mark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\active-user.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\inactive-user.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\next.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\password-user.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\confirm-password-user.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\delete-user-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\users-list.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\username-login-64.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\password-login-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\hotel-login-100.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\hotel-login-white-100.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\hotel-login.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\room-type.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\room-number.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\edit-reservation-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\edit-reservation-40.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\add-reservation-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\details-reservation-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\edit-reservation32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\delete-reservation-40.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\show-reservation-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cancel-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\confirm-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\check-in-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\add--guest-companion-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\change-password-321.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Notes 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\no-smoking-40.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\no-pet-40.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\maintenance-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\money 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\add-item-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Items.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\add-item.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\select.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\orders-list.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\add-order.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\list-payments.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\guests-list.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.8">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.8 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
